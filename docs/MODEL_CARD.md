@@ -88,6 +88,14 @@ at 04:00 UTC, which is Fri Oct 2 at 21:00 PDT.
   so the question only follows a first answer that was wrong or Can't tell. Part 2 can measure
   whether the question helps that person. It cannot show what a wrong flag does to a person.
 
+**Post-study design check.** Run `uv run --offline python -m evals.assist_coverage` after setup.
+The [audit](../evals/assist_coverage.py) checks which first answers can lead to a question and
+which can gain or lose a point. It then tries both flag directions on each flagged item in
+memory. Set `--right` and `--unsure` to choose hypothetical counts of right and Can't tell first
+answers. The rest are wrong Yes or No answers. The ranges show what the rules allow. They
+cannot tell us how often people would change their minds or how help would affect accuracy.
+The audit reads no participant data and leaves the study files unchanged.
+
 ## What it may not do
 
 | It may not | What stops it | The test that fails if it breaks |
